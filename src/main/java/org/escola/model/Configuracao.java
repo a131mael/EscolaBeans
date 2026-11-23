@@ -114,8 +114,19 @@ public class Configuracao implements Serializable {
     @Column
     private String sicoobContaCorrente;
 
+    /** Chave Pix (aleatoria ou outra) usada pra gerar os BR Code estaticos
+     * (tela "Gerar Chave Pix" e Eventos de Arrecadacao) */
+    @Column
+    private String chavePix;
 
-    
+    @Column
+    private String nomeRecebedorPix;
+
+    @Column
+    private String cidadeRecebedorPix;
+
+
+
 	public Long getId() {
 		return id;
 	}
@@ -284,6 +295,30 @@ public class Configuracao implements Serializable {
 
 	public void setSicoobContaCorrente(String sicoobContaCorrente) {
 		this.sicoobContaCorrente = sicoobContaCorrente;
+	}
+
+	public String getChavePix() {
+		return chavePix;
+	}
+
+	public void setChavePix(String chavePix) {
+		this.chavePix = chavePix;
+	}
+
+	public String getNomeRecebedorPix() {
+		return nomeRecebedorPix;
+	}
+
+	public void setNomeRecebedorPix(String nomeRecebedorPix) {
+		this.nomeRecebedorPix = nomeRecebedorPix;
+	}
+
+	public String getCidadeRecebedorPix() {
+		return cidadeRecebedorPix;
+	}
+
+	public void setCidadeRecebedorPix(String cidadeRecebedorPix) {
+		this.cidadeRecebedorPix = cidadeRecebedorPix;
 	}
 
 }
