@@ -40,6 +40,10 @@ public class EventoParcela implements Serializable {
 	@Column
 	private Date dataPagamento;
 
+	// marcado como cortesia (confirmado mas sem cobranca)
+	@Column
+	private boolean cortesia;
+
 	public Long getId() {
 		return id;
 	}
@@ -86,6 +90,14 @@ public class EventoParcela implements Serializable {
 
 	public void setDataPagamento(Date dataPagamento) {
 		this.dataPagamento = dataPagamento;
+	}
+
+	public boolean isCortesia() {
+		return cortesia;
+	}
+
+	public void setCortesia(boolean cortesia) {
+		this.cortesia = cortesia;
 	}
 
 	@Transient

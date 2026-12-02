@@ -36,6 +36,10 @@ public class EventoParticipante implements Serializable {
 	@Column
 	private Boolean confirmado;
 
+	// aluno ja confirmou que nao vai participar (exclusivo com confirmado)
+	@Column
+	private Boolean naoIra;
+
 	// so relevante quando evento.porQuantidade == true
 	@Column
 	private Integer quantidadeConfirmada;
@@ -44,7 +48,7 @@ public class EventoParticipante implements Serializable {
 	private int numeroParcelas = 1;
 
 	@OneToMany(mappedBy = "participante", cascade = javax.persistence.CascadeType.ALL, fetch = FetchType.LAZY)
-	private List<EventoParcela> parcelas;
+	private List<EventoParcela> parcelas = new java.util.ArrayList<>();
 
 	public Long getId() {
 		return id;
@@ -76,6 +80,14 @@ public class EventoParticipante implements Serializable {
 
 	public void setConfirmado(Boolean confirmado) {
 		this.confirmado = confirmado;
+	}
+
+	public Boolean getNaoIra() {
+		return naoIra;
+	}
+
+	public void setNaoIra(Boolean naoIra) {
+		this.naoIra = naoIra;
 	}
 
 	public Integer getQuantidadeConfirmada() {

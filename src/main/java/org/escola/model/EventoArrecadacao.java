@@ -43,6 +43,12 @@ public class EventoArrecadacao implements Serializable {
 	@Column
 	private boolean porQuantidade;
 
+	// Se true, o valor cobrado de cada participante e multiplicado pela
+	// quantidade informada (ex: 5 convidados x valor). Se false, a quantidade
+	// e so controle/registro e nao altera o valor cobrado.
+	@Column
+	private boolean quantidadeAfetaValor;
+
 	@Column
 	private boolean temConfirmacao;
 
@@ -115,6 +121,14 @@ public class EventoArrecadacao implements Serializable {
 
 	public void setPorQuantidade(boolean porQuantidade) {
 		this.porQuantidade = porQuantidade;
+	}
+
+	public boolean isQuantidadeAfetaValor() {
+		return quantidadeAfetaValor;
+	}
+
+	public void setQuantidadeAfetaValor(boolean quantidadeAfetaValor) {
+		this.quantidadeAfetaValor = quantidadeAfetaValor;
 	}
 
 	public boolean isTemConfirmacao() {
